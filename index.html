@@ -2,9 +2,23 @@
 <html>
 	<head>
 		<title>MatrixStuff</title>
+		<style>
+			.gridstuff {
+				display: grid;
+				align-content: center;
+				grid-template-columns: repeat(100, 1fr);
+			}
+		</style>
 	</head>
 	<body>
 		<h1>MatrixStuff</h1>
 		<p>Idk.</p>
+        <input type="text" id="M" placeholder="rows">
+        <input type="text" id="N" placeholder="columns">
+		<input type="button" id="Restart" value="Enter">
+	<template id="gridstuff">
+		<input type="text" class="Input">
+	</template>
 	</body>
+	<script src="Process.Js"></script>
 </html>
