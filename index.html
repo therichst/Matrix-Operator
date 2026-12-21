@@ -3,17 +3,26 @@
 	<head>
 		<title>MatrixStuff</title>
 		<style>
-			.gridT {
+			#gridT {
 				display: grid;
-				grid-template-columns:repeat(10px);
-				grid-template-rows: repeat(20px);
-				gap: 5px;
-				padding: 1px;
-			}
-			.Input {
+				grid-template-columns:repeat(var(--col, 0), 15px);
+				grid-template-rows: repeat(var(--row, 0), 15px);
+				gap: 10px;
+				padding: 5px;
+			} .Input {
 				border: 2px solid #000000;
-				border-radius: 10px;
+				border-radius: 3px;
 				width: 20px;
+				height: 20px;
+			} #M {
+				border: 2px solid #000000;
+				border-radius: 3px;
+				width: 50px;
+				height: 20px;
+			} #N {
+				border: 2px solid #000000;
+				border-radius: 3px;
+				width: 50px;
 				height: 20px;
 			}
 		</style>
@@ -25,7 +34,7 @@
         <input type="text" id="N" placeholder="columns">
 		<input type="button" id="Restart" value="Enter">
 
-		<div class="gridT"></div>
+		<div id="gridT"></div>
 
 	<template id="gridstuff">
 		<input type="text" class="Input">
