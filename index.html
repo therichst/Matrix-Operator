@@ -17,12 +17,12 @@
 			} #M {
 				border: 2px solid #000000;
 				border-radius: 3px;
-				width: 50px;
+				width: 60px;
 				height: 20px;
 			} #N {
 				border: 2px solid #000000;
 				border-radius: 3px;
-				width: 50px;
+				width: 60px;
 				height: 20px;
 			}
 		</style>
@@ -30,8 +30,17 @@
 	<body>
 		<h1>MatrixStuff</h1>
 		<p>Idk.</p>
+		
         <input type="text" id="M" placeholder="rows">
         <input type="text" id="N" placeholder="columns">
+
+		<select name="operator" id="Op">
+		<option value="">Operator</option>
+		<option value="+">+</option>
+		<option value="-">-</option>
+		<option value="*">*</option>
+		<option value="Transpose">Transpose</option>
+		<option value="Invers">Invers</option>
 		<input type="button" id="Restart" value="Enter">
 
 		<div id="gridT"></div>
