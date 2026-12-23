@@ -1,30 +1,39 @@
- const item = document.getElementById("gridstuff")
+const sec = document.getElementById("second")
+const item = document.getElementById("gridstuff")
 const cok = document.getElementById("gridT")
-document.getElementById("Op").nodeName
+const coe = document.getElementById("gridagain")
+const scok = document.getElementById("For")
 
-function dupe() {
+function dupe(yuh) {
     const A = document.getElementById("M").value;
     const B = document.getElementById("N").value;
-    cok.replaceChildren();
-    cok.style.setProperty('--col',A)
-    cok.style.setProperty('--row',B)
+    yuh.replaceChildren();
+    yuh.style.setProperty('--col',A)
+    yuh.style.setProperty('--row',B)
     for (let M = 0; M<A; M++) {
         for (let N=0; N<B; N++) {
             const clone = item.content.cloneNode(true);
-            clone.querySelector("input").id = M, N
-            cok.appendChild(clone);
-            console.log(M, N)
+            clone.querySelector("input").id = `${M}${N}`;
+            yuh.appendChild(clone);
         }
     }
 }
 
-function operator (Huh){
-    switch(Huh) {
-        case "Transpose":
-            
+function operator (){
+    switch(document.getElementById("Op").value) {
+        case "+":
+            dupe(coe)
+        case "-":
+
     }
 }
 
-document.getElementById("M").addEventListener('blur', dupe)
-document.getElementById("N").addEventListener('blur', dupe)
-document.getElementById("Op").addEventListener('change', operator(document.getElementById("Op").value))
+document.getElementById("M").addEventListener("blur", () => {
+    dupe(cok);
+    operator();
+});
+document.getElementById("N").addEventListener("blur", () => {
+    dupe(cok);
+    operator();
+});
+document.getElementById("Op").addEventListener('change', operator)

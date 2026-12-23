@@ -3,23 +3,33 @@
 	<head>
 		<title>MatrixStuff</title>
 		<style>
-			#gridT {
+			#maingrid {
+				display: grid;
+				grid-template-columns:	;
+			} #gridT {
 				display: grid;
 				grid-template-columns:repeat(var(--col, 0), 15px);
 				grid-template-rows: repeat(var(--row, 0), 15px);
 				gap: 10px;
 				padding: 5px;
-			} .Input {
+				width: fit-content;
+				height: fit-content;
+				display: inline-grid;
+			} #gridagain {
+				display: grid;
+				grid-template-columns:repeat(var(--col, 0), 15px);
+				grid-template-rows: repeat(var(--row, 0), 15px);
+				gap: 10px;
+				padding: 5px;
+				width: fit-content;
+				height: fit-content;
+				display: inline-grid;
+			}.Input {
 				border: 2px solid #000000;
 				border-radius: 3px;
 				width: 20px;
 				height: 20px;
-			} #M {
-				border: 2px solid #000000;
-				border-radius: 3px;
-				width: 60px;
-				height: 20px;
-			} #N {
+			} .Mat {
 				border: 2px solid #000000;
 				border-radius: 3px;
 				width: 60px;
@@ -29,25 +39,33 @@
 	</head>
 	<body>
 		<h1>MatrixStuff</h1>
-		<p>Idk.</p>
+		<div id="For">
+        	<input type="text" id="M" class="Mat" placeholder="rows">
+        	<input type="text" id="N" class="Mat" placeholder="columns">
+			<select name="operator" id="Op">
+			<option value="">Operator</option>
+			<option value="+">+</option>
+			<option value="-">-</option>
+			<option value="*">*</option>
+			<option value="Transpose">Transpose</option>
+			<option value="Invers">Invers</option>
+			<input type="button" id="Restart" value="Enter">
+		</div>
 		
-        <input type="text" id="M" placeholder="rows">
-        <input type="text" id="N" placeholder="columns">
 
-		<select name="operator" id="Op">
-		<option value="">Operator</option>
-		<option value="+">+</option>
-		<option value="-">-</option>
-		<option value="*">*</option>
-		<option value="Transpose">Transpose</option>
-		<option value="Invers">Invers</option>
-		<input type="button" id="Restart" value="Enter">
+		<template id="second">
+			<input type="text" id="I" class="Mat" placeholder="rows">
+        	<input type="text" id="J" class="Mat" placeholder="columns">
+		</template>
 
-		<div id="gridT"></div>
+		<div id="maingrid">
+			<div id="gridT"></div>
+			<div id="gridagain"></div>
+		</div>
 
-	<template id="gridstuff">
-		<input type="text" class="Input">
-	</template>
+		<template id="gridstuff">
+			<input type="text" class="Input">
+		</template>
 	</body>
 	<script src="Process.Js"></script>
 </html>
