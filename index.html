@@ -5,7 +5,7 @@
 		<style>
 			#maingrid {
 				display: grid;
-				grid-template-columns:	;
+				grid-template-columns:min-content min-content;
 			} #gridT {
 				display: grid;
 				grid-template-columns:repeat(var(--col, 0), 15px);
@@ -21,6 +21,7 @@
 				grid-template-rows: repeat(var(--row, 0), 15px);
 				gap: 10px;
 				padding: 5px;
+				padding-left: 50px;
 				width: fit-content;
 				height: fit-content;
 				display: inline-grid;
@@ -49,7 +50,7 @@
 			<option value="*">*</option>
 			<option value="Transpose">Transpose</option>
 			<option value="Invers">Invers</option>
-			<input type="button" id="Restart" value="Enter">
+			<input type="button" id="Start" value="Enter">
 		</div>
 		
 
