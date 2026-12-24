@@ -5,27 +5,18 @@
 		<style>
 			#maingrid {
 				display: grid;
-				grid-template-columns:min-content min-content;
-			} #gridT {
+				grid-template-columns:min-content min-content min-content;
+			} .grid {
 				display: grid;
 				grid-template-columns:repeat(var(--col, 0), 15px);
 				grid-template-rows: repeat(var(--row, 0), 15px);
 				gap: 10px;
 				padding: 5px;
+				padding-right: 35px;
 				width: fit-content;
 				height: fit-content;
 				display: inline-grid;
-			} #gridagain {
-				display: grid;
-				grid-template-columns:repeat(var(--col, 0), 15px);
-				grid-template-rows: repeat(var(--row, 0), 15px);
-				gap: 10px;
-				padding: 5px;
-				padding-left: 50px;
-				width: fit-content;
-				height: fit-content;
-				display: inline-grid;
-			}.Input {
+			}  .Input {
 				border: 2px solid #000000;
 				border-radius: 3px;
 				width: 20px;
@@ -34,6 +25,12 @@
 				border: 2px solid #000000;
 				border-radius: 3px;
 				width: 60px;
+				height: 20px;
+			} .Output {
+				border: 2px solid #000000;
+				background-color: #505050;
+				border-radius: 3px;
+				width: 20px;
 				height: 20px;
 			}
 		</style>
@@ -60,12 +57,16 @@
 		</template>
 
 		<div id="maingrid">
-			<div id="gridT"></div>
-			<div id="gridagain"></div>
+			<div id="gridT" class="grid"></div>
+			<div id="gridagain" class="grid"></div>
+			<div id="Answer" class="grid"></div>
 		</div>
 
 		<template id="gridstuff">
 			<input type="text" class="Input">
+		</template>
+		<template id="finish">
+			<p class="Output"></p>
 		</template>
 	</body>
 	<script src="Process.Js"></script>
