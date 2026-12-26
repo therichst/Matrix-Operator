@@ -28,10 +28,19 @@
 				height: 20px;
 			} .Output {
 				border: 2px solid #000000;
-				background-color: #505050;
+				background-color: #b7b7b7;
 				border-radius: 3px;
 				width: 20px;
 				height: 20px;
+			} #For {
+			  display: flex;
+			  flex-wrap: wrap;
+			  align-items: center;
+			  gap: 5px;
+			}
+
+			#Start {
+				order: 1;
 			}
 		</style>
 	</head>
@@ -52,8 +61,8 @@
 		
 
 		<template id="second">
-			<input type="text" id="I" class="Mat" placeholder="rows">
-        	<input type="text" id="J" class="Mat" placeholder="columns">
+			<input type="text" id="Y" class="Mat" placeholder="rows">
+        	<input type="text" id="Z" class="Mat" placeholder="columns">
 		</template>
 
 		<div id="maingrid">

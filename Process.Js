@@ -4,6 +4,7 @@ const cok = document.getElementById("gridT");
 const coe = document.getElementById("gridagain");
 const cuk = document.getElementById("Answer");
 const Fine = document.getElementById("finish");
+const Yuh = document.getElementById("For");
 
 function dupe(yuh) {
     const A = document.getElementById("M").value;
@@ -11,6 +12,7 @@ function dupe(yuh) {
     yuh.replaceChildren();
     yuh.style.setProperty('--col',A)
     yuh.style.setProperty('--row',B)
+
     for (let M = 0; M<A; M++) {
         for (let N=0; N<B; N++) {
             const clone = item.content.cloneNode(true);
@@ -30,10 +32,13 @@ function operator (){
     switch(document.getElementById("Op").value) {
         case "+":
             dupe(coe)
+            break;
         case "-":
             dupe(coe)
+            break;
         case "*" :
-
+            const clone = sec.content.cloneNode(true);
+            Yuh.appendChild(clone);
     }
 }
 
@@ -56,8 +61,6 @@ function start () {
                     PQ[M].push(Number(P[M][N])+Number(Q[M][N]));
                 }
             }
-            console.log(P)
-            console.log(PQ)
             break;
         case "-":
             for (let M = 0; M<A; M++) {
@@ -70,10 +73,8 @@ function start () {
                     PQ[M].push(Number(P[M][N])-Number(Q[M][N]));
                 }
             }
-            console.log("MF")
             break;
         case "*" :
-
 
     }
     out(PQ);    
@@ -88,7 +89,7 @@ function out(Answer) {
     for (let M = 0; M<A; M++) {
         for (let N=0; N<B; N++) {
             const clone = Fine.content.cloneNode(true);
-            clone.innerHTML = `${Answer[M][N]}`
+            clone.querySelector("p").textContent = `${Answer[M][N]}`;
             cuk.appendChild(clone);
         }
     }
