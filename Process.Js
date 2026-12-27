@@ -21,13 +21,13 @@ function dupe(yuh, A, B) {
                 clonein.id = `${M}${N}K`;
             }
             yuh.appendChild(clone);
-            console.log(clonein.id)
         }
     }
 }
 
 function operator (){
     if (document.getElementById("Op").value == '*' && (Yuh.querySelector('#Y') || Yuh.querySelector('#Z'))) {
+        dupe(coe, document.getElementById("Y").value, document.getElementById("Z").value)
         return;
     } else if (document.getElementById("Op").value != '*' && (Yuh.querySelector('#Y') || Yuh.querySelector('#Z'))){
         Yuh.removeChild(Yuh.querySelector('#Y'))
@@ -43,6 +43,7 @@ function operator (){
         case "*" :
             const clone = sec.content.cloneNode(true);
             Yuh.appendChild(clone);
+            document.getElementById("Y").value = document.getElementById("N").value
             break;
     }
 }
@@ -100,13 +101,16 @@ function out(Answer) {
     }
 }
 
-document.getElementById("M").addEventListener("blur", () => {
-    dupe(cok, document.getElementById("M").value, document.getElementById("N").value);
-    operator();
-});
-document.getElementById("N").addEventListener("blur", () => {
-    dupe(cok, document.getElementById("M").value, document.getElementById("N").value);
-    operator();
-});
-document.getElementById("Op").addEventListener('change', operator);
 document.getElementById("Start").addEventListener('click', start);
+Yuh.addEventListener("focusout", () => {
+    if (Yuh.contains(document.getElementById("Y"))) {
+        document.getElementById("Y").addEventListener("change", () => {
+            document.getElementById("N").value = document.getElementById("Y").value
+        })
+        document.getElementById("N").addEventListener("change", () => {
+            document.getElementById("Y").value = document.getElementById("N").value
+        })
+    }
+    dupe(cok, document.getElementById("M").value, document.getElementById("N").value);
+    operator();
+});
