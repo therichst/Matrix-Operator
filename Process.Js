@@ -6,12 +6,10 @@ const cuk = document.getElementById("Answer");
 const Fine = document.getElementById("finish");
 const Yuh = document.getElementById("For");
 
-function dupe(yuh) {
-    const A = document.getElementById("M").value;
-    const B = document.getElementById("N").value;
+function dupe(yuh, A, B) {
     yuh.replaceChildren();
-    yuh.style.setProperty('--col',A)
-    yuh.style.setProperty('--row',B)
+    yuh.style.setProperty('--row',A)
+    yuh.style.setProperty('--col',B)
 
     for (let M = 0; M<A; M++) {
         for (let N=0; N<B; N++) {
@@ -29,16 +27,23 @@ function dupe(yuh) {
 }
 
 function operator (){
+    if (document.getElementById("Op").value == '*' && (Yuh.querySelector('#Y') || Yuh.querySelector('#Z'))) {
+        return;
+    } else if (document.getElementById("Op").value != '*' && (Yuh.querySelector('#Y') || Yuh.querySelector('#Z'))){
+        Yuh.removeChild(Yuh.querySelector('#Y'))
+        Yuh.removeChild(Yuh.querySelector('#Z'))
+    }
     switch(document.getElementById("Op").value) {
         case "+":
-            dupe(coe)
+            dupe(coe, document.getElementById("M").value, document.getElementById("N").value)
             break;
         case "-":
-            dupe(coe)
+            dupe(coe, document.getElementById("M").value, document.getElementById("N").value)
             break;
         case "*" :
             const clone = sec.content.cloneNode(true);
             Yuh.appendChild(clone);
+            break;
     }
 }
 
@@ -96,12 +101,12 @@ function out(Answer) {
 }
 
 document.getElementById("M").addEventListener("blur", () => {
-    dupe(cok);
+    dupe(cok, document.getElementById("M").value, document.getElementById("N").value);
     operator();
 });
 document.getElementById("N").addEventListener("blur", () => {
-    dupe(cok);
+    dupe(cok, document.getElementById("M").value, document.getElementById("N").value);
     operator();
 });
-document.getElementById("Op").addEventListener('change', operator)
-document.getElementById("Start").addEventListener('click', start)
+document.getElementById("Op").addEventListener('change', operator);
+document.getElementById("Start").addEventListener('click', start);
