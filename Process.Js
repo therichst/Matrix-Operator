@@ -14,7 +14,7 @@ function dupe(yuh, A, B) {
     for (let M = 0; M<A; M++) {
         for (let N=0; N<B; N++) {
             const clone = item.content.cloneNode(true);
-            const clonein = clone.querySelector("input")
+            const clonein = clone.querySelector("input");
             if (yuh == cok) {
                     clonein.id = `${M}${N}J`;
             } else if (yuh == coe) {
@@ -51,9 +51,11 @@ function operator (){
 function start () {
     const A = document.getElementById("M").value;
     const B = document.getElementById("N").value;
+    const C = document.getElementById("Z").value;
     let P = [];
     let Q = [];
     let PQ = [];
+    let tem = [];
 
     switch(document.getElementById("Op").value) {
         case "+":
@@ -81,7 +83,22 @@ function start () {
             }
             break;
         case "*" :
-
+            for (let M = 0; M<A; M++) {
+                PQ.push([]);
+                for (let N=0; N<C; N++) {
+                    PQ[M].push(0);
+                    for (let O=0; O<B; O++) {
+                        P.push(document.getElementById(`${M}${O}J`).value);
+                        Q.push(document.getElementById(`${O}${N}K`).value);
+                        tem.push(Number(P[O])*Number(Q[O]));
+                        PQ[M][N] += Number(tem[O]); 
+                    }
+                    P.length = 0;
+                    Q.length = 0;
+                    tem.length = 0;
+                }
+            }
+            break;
     }
     out(PQ);    
 }
@@ -102,6 +119,7 @@ function out(Answer) {
 }
 
 document.getElementById("Start").addEventListener('click', start);
+
 Yuh.addEventListener("focusout", () => {
     if (Yuh.contains(document.getElementById("Y"))) {
         document.getElementById("Y").addEventListener("change", () => {
