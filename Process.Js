@@ -7,19 +7,23 @@ const Fine = document.getElementById("finish");
 const Yuh = document.getElementById("For");
 
 function dupe(yuh, A, B) {
-    yuh.replaceChildren();
-    yuh.style.setProperty('--row',A)
-    yuh.style.setProperty('--col',B)
+    const keep = {};
+    yuh.querySelectorAll('input').forEach(i => { if (i.id) keep[i.id] = i.value; });
 
-    for (let M = 0; M<A; M++) {
-        for (let N=0; N<B; N++) {
+    yuh.replaceChildren();
+    yuh.style.setProperty('--row', A);
+    yuh.style.setProperty('--col', B);
+
+    for (let M = 0; M < A; M++) {
+        for (let N = 0; N < B; N++) {
             const clone = item.content.cloneNode(true);
-            const clonein = clone.querySelector("input");
+            const clonein = clone.querySelector('input');
             if (yuh == cok) {
-                    clonein.id = `${M}${N}J`;
+                clonein.id = `${M}${N}J`
             } else if (yuh == coe) {
-                clonein.id = `${M}${N}K`;
-            }
+                clonein.id = `${M}${N}K`
+            };
+            clonein.value = keep[clonein.id] ?? '';
             yuh.appendChild(clone);
         }
     }
@@ -51,7 +55,8 @@ function operator (){
 function start () {
     const A = document.getElementById("M").value;
     const B = document.getElementById("N").value;
-    const C = document.getElementById("Z").value;
+    let C;
+    if (Yuh.contains(document.getElementById("Z"))) {C = document.getElementById("Z").value};
     let P = [];
     let Q = [];
     let PQ = [];
@@ -107,8 +112,8 @@ function out(Answer) {
     const A = Answer.length;
     const B = Answer[0].length;
     cuk.replaceChildren();
-    cuk.style.setProperty('--col',A)
-    cuk.style.setProperty('--row',B)
+    cuk.style.setProperty('--row',A)
+    cuk.style.setProperty('--col',B)
     for (let M = 0; M<A; M++) {
         for (let N=0; N<B; N++) {
             const clone = Fine.content.cloneNode(true);
@@ -118,9 +123,7 @@ function out(Answer) {
     }
 }
 
-document.getElementById("Start").addEventListener('click', start);
-
-Yuh.addEventListener("focusout", () => {
+function main(I){
     if (Yuh.contains(document.getElementById("Y"))) {
         document.getElementById("Y").addEventListener("change", () => {
             document.getElementById("N").value = document.getElementById("Y").value
@@ -131,4 +134,8 @@ Yuh.addEventListener("focusout", () => {
     }
     dupe(cok, document.getElementById("M").value, document.getElementById("N").value);
     operator();
-});
+}
+document.getElementById("Start").addEventListener('click', start);
+
+Yuh.addEventListener("focusout", main)
+Yuh.addEventListener("change", main)
