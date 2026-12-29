@@ -51,9 +51,14 @@ function operator (){
             Yuh.appendChild(clone);
             document.getElementById("Y").value = document.getElementById("N").value
             break;
+        case "Scalar" :
+            dupe(coe, 1, 1);
+            break;
         case "Transpose" :
-            console.log("Why")
-            coe.replaceChildren;
+            dupe(coe, 0, 0);
+            break;
+        case "Determinant" :
+            dupe(coe,0,0);
             break;
     }
 }
@@ -110,6 +115,31 @@ function start () {
                 }
             }
             break;
+        case "Scalar" :
+            for (let M = 0; M<A; M++) {
+                PQ.push([]);
+                for (let N=0; N<B; N++) {
+                    PQ[M].push(Number(document.getElementById(`${M}${N}J`).value)*Number(document.getElementById("00K").value));
+            }
+        }
+        break;
+        case "Transpose" :
+            for (let M=0; M<B; M++) {
+                PQ.push([]);
+                for (let N=0; N<A; N++) {
+                    PQ[M].push(document.getElementById(`${N}${M}J`).value)
+                }
+            }
+            break;
+        case "Determinant" :
+            for (let M = 0; M<A; M++) {
+                P.push([]);
+                for (let N=0; N<B; N++) {
+                    P[M].push(Number(document.getElementById(`${M}${N}J`).value));
+            }
+        }
+        PQ.push("Later lmao");
+        break;
     }
     out(PQ);    
 }
@@ -130,13 +160,20 @@ function out(Answer) {
     }
 }
 
-function main(I){
+function main(){
     if (Yuh.contains(document.getElementById("Y"))) {
         document.getElementById("Y").addEventListener("change", () => {
             document.getElementById("N").value = document.getElementById("Y").value
         })
         document.getElementById("N").addEventListener("change", () => {
             document.getElementById("Y").value = document.getElementById("N").value
+        })
+    } else if (document.getElementById("Op").value == "Determinant") {
+        document.getElementById("M").addEventListener("change", () => {
+            document.getElementById("N").value = document.getElementById("M").value
+        })
+        document.getElementById("N").addEventListener("change", () => {
+            document.getElementById("M").value = document.getElementById("N").value
         })
     }
     dupe(cok, document.getElementById("M").value, document.getElementById("N").value);
@@ -147,3 +184,4 @@ document.getElementById("Start").addEventListener('click', start);
 
 Yuh.addEventListener("focusout", main)
 Yuh.addEventListener("change", main)
+
