@@ -6,6 +6,8 @@ const cuk = document.getElementById("Answer");
 const Fine = document.getElementById("finish");
 const Yuh = document.getElementById("For");
 
+document.getElementById("equal").style.visibility = "hidden";
+
 function dupe(yuh, A, B) {
     const keep = {};
     yuh.querySelectorAll('input').forEach(i => { if (i.id) keep[i.id] = i.value; });
@@ -48,6 +50,10 @@ function operator (){
             const clone = sec.content.cloneNode(true);
             Yuh.appendChild(clone);
             document.getElementById("Y").value = document.getElementById("N").value
+            break;
+        case "Transpose" :
+            console.log("Why")
+            coe.replaceChildren;
             break;
     }
 }
@@ -109,6 +115,7 @@ function start () {
 }
 
 function out(Answer) {
+    document.getElementById("equal").style.visibility = "visible";
     const A = Answer.length;
     const B = Answer[0].length;
     cuk.replaceChildren();
@@ -135,6 +142,7 @@ function main(I){
     dupe(cok, document.getElementById("M").value, document.getElementById("N").value);
     operator();
 }
+
 document.getElementById("Start").addEventListener('click', start);
 
 Yuh.addEventListener("focusout", main)

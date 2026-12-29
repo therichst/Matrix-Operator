@@ -10,7 +10,7 @@
 
 #maingrid {
 	display: grid;
-	grid-template-columns:min-content min-content min-content;
+	grid-template-columns:min-content min-content min-content min-content;
 } .grid {
 	display: grid;
 	grid-template-columns:repeat(var(--col, 0), 15px);
@@ -25,7 +25,7 @@
 	position: relative;
 } 
 .grid:empty {
-  display: none;
+	display: none;
 }
 .grid::before,
 .grid::after {
@@ -109,4 +109,11 @@
 
 #Op:open {
 	transform: scale(1) translateY(0px);
+}
+
+#equal {
+	font-size: 1.6rem;
+	font-weight: 600;
+	color: rgb(0, 0, 0);
+	line-height: 1;
 }
