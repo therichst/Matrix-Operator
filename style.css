@@ -50,6 +50,9 @@
 	border: 2px solid var(--color);
 	background-color: var(--backcolor);
 	border-radius: 3px;
+	text-align: center;
+	font-size: medium;
+	font-weight: 500;
 	width: 30px;
 	height: 30px;
 } .Mat {
@@ -61,8 +64,9 @@
 	border-style:hidden;
 	background-color: rgb(147, 219, 255);
 	border-radius: 3px;
-	text-align: center;
-	vertical-align: auto;
+	text-align:center;
+	font-size: medium;
+	font-weight: 500;
 	width:30px;
 	height: 30px;
 } #For {
@@ -82,4 +86,27 @@
 
 #Start {
 	order: 1;
+}
+
+#Op,#Start {
+	border: 2px solid var(--color);
+	background-color: var(--backcolor);
+	border-radius: 3px;
+	width: fit-content;
+	height: 20px;
+	text-align: left;	
+}
+#Start {
+	text-align:auto;
+	font-size:small;
+	font-weight: 500;
+}
+
+#Start:hover, #Op:hover {
+	transform: scale(1.05) translateY(-1px);
+	filter: brightness(1.25);
+}
+
+#Op:open {
+	transform: scale(1) translateY(0px);
 }
