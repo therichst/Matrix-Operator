@@ -136,15 +136,39 @@ function start () {
                 P.push([]);
                 for (let N=0; N<B; N++) {
                     P[M].push(Number(document.getElementById(`${M}${N}J`).value));
+                }
             }
-        }
-        PQ.push("Later lmao");
-        break;
+            if (A == 1) {
+                console.log("Its 1");
+                PQ.push(String(P[0][0]))
+                return out(PQ);
+            }
+            for (let M=0; M<A; M++) {
+                if (P[M][M] == 0) {
+                    for (let N=M+1; N<A; N++) {
+                        if (P[N][M] != 0) {
+                            Q = P[M]
+                            P[M] = P[N]
+                            P[N] = Q
+                            Q = ""
+                            console.log(P)
+                            break;
+                        } else if (N==A-1) {
+                            console.log("test")
+                            PQ.push("0");
+                            return out(PQ);
+                        }
+                    }
+                }
+            }
     }
     out(PQ);    
 }
 
 function out(Answer) {
+    if (!Answer.length || !Answer[0]?.length) {
+        return;
+    }
     document.getElementById("equal").style.visibility = "visible";
     const A = Answer.length;
     const B = Answer[0].length;
