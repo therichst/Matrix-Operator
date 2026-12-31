@@ -161,6 +161,17 @@ function start () {
                     }
                 }
             }
+            for (let M=0; M<A; M++) {
+                for (let N=M+1; N<A; N++) {
+                    for (let j=0; j<A; j++) {
+                        console.log(N)
+                        Q=P[N][M]/P[M][M]
+                        P[N][j]=P[N][j]-Q*P[M][M]
+                        console.log(Q)
+                    }
+                }
+            }
+            return out(P);
     }
     out(PQ);    
 }
