@@ -5,8 +5,11 @@ const coe = document.getElementById("gridagain");
 const cuk = document.getElementById("Answer");
 const Fine = document.getElementById("finish");
 const Yuh = document.getElementById("For");
+const Em = document.getElementById("M");
+const En = document.getElementById("N");
 
 document.getElementById("equal").style.visibility = "hidden";
+document.getElementById("Error").style.visibility = "hidden";
 
 function dupe(yuh, A, B) {
     const keep = {};
@@ -41,15 +44,15 @@ function operator (){
     }
     switch(document.getElementById("Op").value) {
         case "+":
-            dupe(coe, document.getElementById("M").value, document.getElementById("N").value)
+            dupe(coe, Em.value, En.value)
             break;
         case "-":
-            dupe(coe, document.getElementById("M").value, document.getElementById("N").value)
+            dupe(coe, Em.value, En.value)
             break;
         case "*" :
             const clone = sec.content.cloneNode(true);
             Yuh.appendChild(clone);
-            document.getElementById("Y").value = document.getElementById("N").value
+            document.getElementById("Y").value = En.value
             break;
         case "Scalar" :
             dupe(coe, 1, 1);
@@ -64,8 +67,8 @@ function operator (){
 }
 
 function start () {
-    const A = document.getElementById("M").value;
-    const B = document.getElementById("N").value;
+    const A = Em.value;
+    const B = En.value;
     let C;
     if (Yuh.contains(document.getElementById("Z"))) {C = document.getElementById("Z").value};
     let P = [];
@@ -150,8 +153,7 @@ function start () {
                             Q = P[M]
                             P[M] = P[N]
                             P[N] = Q
-                            Q = ""
-                            console.log(P)
+                            tem.push(-1);
                             break;
                         } else if (N==A-1) {
                             console.log("test")
@@ -160,24 +162,31 @@ function start () {
                         }
                     }
                 }
-            }
-            for (let M=0; M<A; M++) {
                 for (let N=M+1; N<A; N++) {
+                    Q=P[N][M]/P[M][M]
                     for (let j=0; j<A; j++) {
-                        console.log(N)
-                        Q=P[N][M]/P[M][M]
-                        P[N][j]=P[N][j]-Q*P[M][M]
-                        console.log(Q)
+                        P[N][j]=P[N][j]-Q*P[M][j]
                     }
                 }
+                tem.push(Number(P[M][M]))
             }
-            return out(P);
+            PQ = tem.reduce((a, i) => a * i);
+            return out(PQ);
     }
     out(PQ);    
 }
 
 function out(Answer) {
-    if (!Answer.length || !Answer[0]?.length) {
+    if ((!Answer.length || !Answer[0]?.length) && document.getElementById("Op").value != "Determinant") {
+        return;
+    } else if (document.getElementById("Op").value == "Determinant") {
+        cuk.replaceChildren();
+        document.getElementById("equal").style.visibility = "visible";
+        cuk.style.setProperty('--row',1)
+        cuk.style.setProperty('--col',1)
+        const clone = Fine.content.cloneNode(true);
+        clone.querySelector("p").textContent = Answer;
+        cuk.appendChild(clone);
         return;
     }
     document.getElementById("equal").style.visibility = "visible";
@@ -196,27 +205,32 @@ function out(Answer) {
 }
 
 function main(){
+    if (isNaN(Em.value)) {
+        Em.value = ""
+    }
+    if (isNaN(En.value)) {
+        En.value = ""
+    }
     if (Yuh.contains(document.getElementById("Y"))) {
         document.getElementById("Y").addEventListener("change", () => {
-            document.getElementById("N").value = document.getElementById("Y").value
+            En.value = document.getElementById("Y").value
         })
-        document.getElementById("N").addEventListener("change", () => {
-            document.getElementById("Y").value = document.getElementById("N").value
-        })
-    } else if (document.getElementById("Op").value == "Determinant") {
-        document.getElementById("M").addEventListener("change", () => {
-            document.getElementById("N").value = document.getElementById("M").value
-        })
-        document.getElementById("N").addEventListener("change", () => {
-            document.getElementById("M").value = document.getElementById("N").value
+        En.addEventListener("change", () => {
+            document.getElementById("Y").value = En.value
         })
     }
-    dupe(cok, document.getElementById("M").value, document.getElementById("N").value);
+    dupe(cok, Em.value, En.value);
     operator();
 }
 
 document.getElementById("Start").addEventListener('click', start);
 
+Yuh.addEventListener("change", (e) => {
+     if (document.getElementById("Op").value === "Determinant") {
+        En.value = Em.value;
+        if (e.target === Em) En.value = Em.value;
+        if (e.target === En) Em.value = En.value;
+    }
+    main();
+})
 Yuh.addEventListener("focusout", main)
-Yuh.addEventListener("change", main)
-
