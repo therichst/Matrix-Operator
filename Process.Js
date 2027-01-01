@@ -66,7 +66,7 @@ function operator (){
 }
 
 function start () {
-    if (!Number.isInteger(Em.value) || A < 1 || !Number.isInteger(En.value) || B < 1) return;
+    if (!Number.isInteger(Number(Em.value)) || Number(Em.value) < 1 || !Number.isInteger(Number(En.value)) || Number(En.value) < 1) return;
 
     const A = Em.value;
     const B = En.value;
@@ -178,7 +178,7 @@ function start () {
 function out(Answer) {
     document.getElementById("Text").innerHTML = "=";
     document.getElementById("Text").style.visibility = "Visible";
-    if (document.getElementById("Op").value == "Determinant") {
+    if (document.getElementById("Op").value == "Determinant" && Answer != null) {
         cuk.replaceChildren();
         cuk.style.setProperty('--row',1)
         cuk.style.setProperty('--col',1)
