@@ -8,6 +8,8 @@ const Yuh = document.getElementById("For");
 const Em = document.getElementById("M");
 const En = document.getElementById("N");
 
+document.getElementById("Text").style.visibility = "Hidden";
+
 function dupe(yuh, A, B) {
     const keep = {};
     yuh.querySelectorAll('input').forEach(i => { if (i.id) keep[i.id] = i.value; });
@@ -64,6 +66,7 @@ function operator (){
 }
 
 function start () {
+    if (!Number.isInteger(Em.value) || A < 1 || !Number.isInteger(En.value) || B < 1) return;
 
     const A = Em.value;
     const B = En.value;
@@ -73,15 +76,6 @@ function start () {
     let Q = [];
     let PQ = [];
     let tem = [];
-    
-    if (!A || !B) {
-        document.getElementById("maingrid").replaceChildren();
-        const clone = document.getElementById("Inv").content.cloneNode(true);
-        document.getElementById("maingrid").appendChild(clone);
-        return;
-    }
-
-    if (A.value == "" || B.value == "") return
 
     switch(document.getElementById("Op").value) {
         case "+":
@@ -149,7 +143,6 @@ function start () {
                 }
             }
             if (A == 1) {
-                console.log("Its 1");
                 PQ.push(String(P[0][0]))
                 return out(PQ);
             }
@@ -163,7 +156,6 @@ function start () {
                             tem.push(-1);
                             break;
                         } else if (N==A-1) {
-                            console.log("test")
                             PQ.push("0");
                             return out(PQ);
                         }
@@ -184,8 +176,8 @@ function start () {
 }
 
 function out(Answer) {
-    const Eclone = document.getElementById("Eq").content.cloneNode(true)
-    cuk.appendChild(Eclone)
+    document.getElementById("Text").innerHTML = "=";
+    document.getElementById("Text").style.visibility = "Visible";
     if (document.getElementById("Op").value == "Determinant") {
         cuk.replaceChildren();
         cuk.style.setProperty('--row',1)
@@ -193,6 +185,10 @@ function out(Answer) {
         const clone = Fine.content.cloneNode(true);
         clone.querySelector("p").textContent = Answer;
         cuk.appendChild(clone);
+        return;
+    } else if (!Answer?.length || !Answer[0]?.length) {
+        cuk.replaceChildren();
+        document.getElementById("Text").style.visibility = "Hidden";
         return;
     }
     const A = Answer.length;
@@ -218,6 +214,9 @@ function main(){
     if (isNaN(En.value)) {
         En.value = ""
     }
+    if (Em.value == "" || En.value == "") {
+        out();
+    }
     dupe(cok, Em.value, En.value);
     operator();
 }
@@ -226,7 +225,7 @@ document.getElementById("Start").addEventListener('click', start);
 
 Yuh.addEventListener("change", (e) => {
     if (e.target === document.getElementById("Op")){
-        document.getElementById("maingrid").removeChild(document.getElementById("maingrid").querySelector("#Equal"));
+        document.getElementById("Text").style.visibility = "Hidden";
         if (cuk.contains(cuk.querySelector(".Output"))){
             cuk.replaceChildren();
         }    
