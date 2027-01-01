@@ -19,4 +19,5 @@ The input is pretty simple, all you have to do is:
 3. If you pick multiplication, you have to input the second column;
 3. Fill in every matrix with any number;
 4. After that, click enter button.
-Click [here.](https://github.com/therichst/Matrix-Operator)
+
+Click [here.](https://therichst.github.io/Matrix-Operator/)
