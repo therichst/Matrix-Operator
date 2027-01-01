@@ -8,9 +8,6 @@ const Yuh = document.getElementById("For");
 const Em = document.getElementById("M");
 const En = document.getElementById("N");
 
-document.getElementById("equal").style.visibility = "hidden";
-document.getElementById("Error").style.visibility = "hidden";
-
 function dupe(yuh, A, B) {
     const keep = {};
     yuh.querySelectorAll('input').forEach(i => { if (i.id) keep[i.id] = i.value; });
@@ -67,6 +64,7 @@ function operator (){
 }
 
 function start () {
+
     const A = Em.value;
     const B = En.value;
     let C;
@@ -75,6 +73,15 @@ function start () {
     let Q = [];
     let PQ = [];
     let tem = [];
+    
+    if (!A || !B) {
+        document.getElementById("maingrid").replaceChildren();
+        const clone = document.getElementById("Inv").content.cloneNode(true);
+        document.getElementById("maingrid").appendChild(clone);
+        return;
+    }
+
+    if (A.value == "" || B.value == "") return
 
     switch(document.getElementById("Op").value) {
         case "+":
@@ -177,11 +184,10 @@ function start () {
 }
 
 function out(Answer) {
-    if ((!Answer.length || !Answer[0]?.length) && document.getElementById("Op").value != "Determinant") {
-        return;
-    } else if (document.getElementById("Op").value == "Determinant") {
+    const Eclone = document.getElementById("Eq").content.cloneNode(true)
+    cuk.appendChild(Eclone)
+    if (document.getElementById("Op").value == "Determinant") {
         cuk.replaceChildren();
-        document.getElementById("equal").style.visibility = "visible";
         cuk.style.setProperty('--row',1)
         cuk.style.setProperty('--col',1)
         const clone = Fine.content.cloneNode(true);
@@ -189,7 +195,6 @@ function out(Answer) {
         cuk.appendChild(clone);
         return;
     }
-    document.getElementById("equal").style.visibility = "visible";
     const A = Answer.length;
     const B = Answer[0].length;
     cuk.replaceChildren();
@@ -205,19 +210,13 @@ function out(Answer) {
 }
 
 function main(){
+    En.value = (Math.round(En.value) || "")
+    Em.value = (Math.round(Em.value)  || "")
     if (isNaN(Em.value)) {
         Em.value = ""
     }
     if (isNaN(En.value)) {
         En.value = ""
-    }
-    if (Yuh.contains(document.getElementById("Y"))) {
-        document.getElementById("Y").addEventListener("change", () => {
-            En.value = document.getElementById("Y").value
-        })
-        En.addEventListener("change", () => {
-            document.getElementById("Y").value = En.value
-        })
     }
     dupe(cok, Em.value, En.value);
     operator();
@@ -226,11 +225,26 @@ function main(){
 document.getElementById("Start").addEventListener('click', start);
 
 Yuh.addEventListener("change", (e) => {
+    if (e.target === document.getElementById("Op")){
+        document.getElementById("maingrid").removeChild(document.getElementById("maingrid").querySelector("#Equal"));
+        if (cuk.contains(cuk.querySelector(".Output"))){
+            cuk.replaceChildren();
+        }    
+    }
+    if (Yuh.contains(document.getElementById("Y"))) {
+        if (e.target === document.getElementById("Y")) En.value = document.getElementById("Y").value
+        if (e.target === En) document.getElementById("Y").value = En.value
+
+    }
+
      if (document.getElementById("Op").value === "Determinant") {
-        En.value = Em.value;
         if (e.target === Em) En.value = Em.value;
         if (e.target === En) Em.value = En.value;
     }
     main();
 })
 Yuh.addEventListener("focusout", main)
+Yuh.addEventListener("change", () => {
+    if (document.getElementById("Op").value === "Determinant") Em.value=En.value
+    main();
+})
